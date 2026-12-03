@@ -50,7 +50,11 @@ img,video{display:block}
 .face{position:absolute;inset:0;border-radius:var(--r);background:var(--tile);overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s var(--spring),box-shadow .5s;box-shadow:0 0 0 calc(1*var(--u)) rgba(232,227,217,.05)}
 .tile.tilting .face{transition:transform .14s linear,box-shadow .5s}
 .tile.open-able{cursor:pointer}
-.tile.open-able .face{box-shadow:none}   /* no light outline on Videos/Carousels: it showed as a white line under their dark bottom */
+.tile.open-able .face{box-shadow:none}
+/* Videos/Carousels: clip the playing clips to the exact rounded shape (they leaked a bright sliver on the corners), and draw the hover glow on the tile behind instead, so the clip does not cut it off */
+.tile[data-open] .face{clip-path:inset(0 round var(--r));border-radius:0}
+.tile[data-open]::before{content:"";position:absolute;inset:0;border-radius:var(--r);pointer-events:none;transition:box-shadow .5s}
+.tile.open-able:hover::before{box-shadow:0 0 0 calc(1*var(--u)) rgba(215,20,26,.5),0 calc(26*var(--u)) calc(44*var(--u)) -26px rgba(0,0,0,.9),0 0 calc(44*var(--u)) -18px rgba(215,20,26,.45)}
 .tile.open-able:hover .face{box-shadow:0 0 0 calc(1*var(--u)) rgba(215,20,26,.5),0 calc(26*var(--u)) calc(44*var(--u)) -26px rgba(0,0,0,.9),0 0 calc(44*var(--u)) -18px rgba(215,20,26,.45)}
 /* the other tiles get a soft cream glow on hover, quieter than the red one */
 .tile:not(.open-able):hover .face{box-shadow:0 0 0 calc(1*var(--u)) rgba(232,227,217,.2),0 calc(26*var(--u)) calc(44*var(--u)) -26px rgba(0,0,0,.9),0 0 calc(42*var(--u)) -18px rgba(232,227,217,.26)}
@@ -67,7 +71,7 @@ img,video{display:block}
 .wall img,.wall video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:calc(12*var(--u));background:var(--pill)}
 @keyframes drift{to{transform:translateY(-50%)}}
 .tile.open-able:hover .wall .col{animation-play-state:paused}
-.shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(12,12,13,.15) 30%,rgba(12,12,13,.92));pointer-events:none}
+.shade{position:absolute;inset:-6px;z-index:2;background:linear-gradient(180deg,rgba(12,12,13,.15) 30%,rgba(12,12,13,.92));pointer-events:none}
 .coll{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:clamp(calc(16*var(--u)),1.8vw,calc(26*var(--u)));display:flex;align-items:flex-end;justify-content:space-between;gap:calc(12*var(--u))}
 .coll h2{font:400 clamp(calc(34*var(--u)),3.6vw,calc(56*var(--u)))/.95 "Italiana",serif;letter-spacing:.03em}
 .coll h2 sup{font:600 calc(12*var(--u))/1 "Manrope",sans-serif;color:var(--muted);margin-left:calc(6*var(--u));vertical-align:super}
