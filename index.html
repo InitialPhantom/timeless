@@ -134,21 +134,21 @@ img,video{display:block}
 /* contact: the tattoo discs from the live site, sized to sit inside the tile */
 .contact h2{white-space:nowrap}
 .msg{display:flex;flex:1;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:15px}
-.wpill{position:relative;display:flex;align-items:center;justify-content:space-between;width:min(100%,340px);height:52px;padding:0 22px;border-radius:999px;border:1px solid rgba(215,20,26,.7);overflow:hidden;color:var(--text);text-decoration:none;transition:border-color .5s var(--ease),box-shadow .5s var(--ease)}
+.wpill{position:relative;display:flex;align-items:center;justify-content:space-between;width:min(100%,380px);height:58px;padding:0 24px;border-radius:999px;border:1px solid rgba(215,20,26,.7);overflow:hidden;color:var(--text);text-decoration:none;transition:border-color .5s var(--ease),box-shadow .5s var(--ease)}
 .wpill.xx{border-color:rgba(207,201,190,.35)}
 .wpill::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cg fill='none' stroke='%23D7141A' stroke-width='.8'%3E%3Cpath d='M0 10a10 10 0 0 1 20 0M4 10a6 6 0 0 1 12 0M8 10a2 2 0 0 1 4 0M-10 5a10 10 0 0 1 20 0M10 5a10 10 0 0 1 20 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/20px 10px;opacity:.45;-webkit-mask:linear-gradient(90deg,transparent 0,transparent 45%,#000 85%);mask:linear-gradient(90deg,transparent 0,transparent 45%,#000 85%);transition:opacity .6s var(--ease),background-position 2.4s var(--ease)}
 .wpill.xx::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cg fill='none' stroke='%23CFC9BE' stroke-width='.8'%3E%3Cpath d='M0 10a10 10 0 0 1 20 0M4 10a6 6 0 0 1 12 0M8 10a2 2 0 0 1 4 0M-10 5a10 10 0 0 1 20 0M10 5a10 10 0 0 1 20 0'/%3E%3C/g%3E%3C/svg%3E");opacity:.2}
-.wpill > span{position:relative;z-index:1;display:flex;align-items:center;gap:13px}
-.wpill .small{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.wpill .ic{width:19px;height:19px;flex:none}
-.wpill .arr{position:relative;z-index:1;font-size:17px;opacity:.8;transition:transform .5s var(--spring),opacity .4s}
+.wpill > span{position:relative;z-index:1;display:flex;align-items:center;gap:14px}
+.wpill .small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.wpill .ic{width:20px;height:20px;flex:none}
+.wpill .arr{position:relative;z-index:1;font-size:18px;opacity:.8;transition:transform .5s var(--spring),opacity .4s}
 .wpill:hover{border-color:rgba(215,20,26,1);box-shadow:0 0 18px rgba(215,20,26,.18)}
 .wpill.xx:hover{border-color:rgba(232,227,217,.6);box-shadow:0 0 18px rgba(232,227,217,.08)}
 .wpill:hover::before{opacity:.7;background-position:-40px 0}
 .wpill.xx:hover::before{opacity:.32}
 .wpill:hover .arr{transform:translate(3px,-3px);opacity:1}
 .wpill:focus-visible{outline:1px solid var(--text);outline-offset:3px}
-@media (max-width:1180px){.wpill{width:min(100%,310px);height:48px;padding:0 20px}.wpill .small{font-size:10px}.wpill .ic{width:18px;height:18px}}
+@media (max-width:1180px){.wpill{width:min(100%,340px);height:52px;padding:0 22px}.wpill .small{font-size:10.5px}.wpill .ic{width:19px;height:19px}}
 @media (max-width:400px){.msg{padding-top:6px}.wpill .small{letter-spacing:.1em}}
 /* partners */
 /* logos in centred rows, big enough to read */
