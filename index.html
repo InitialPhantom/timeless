@@ -62,7 +62,7 @@ img,video{display:block}
 .wall{position:absolute;inset:-6% -2%;display:flex;gap:8px;transform:rotate(-4deg) scale(1.08)}
 .wall .col{flex:1;display:flex;flex-direction:column;gap:8px;animation:drift var(--d,60s) ease-in-out infinite alternate}
 .wall .col:nth-child(2n){animation-direction:alternate-reverse}
-.wall img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--pill)}
+.wall img,.wall video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--pill)}
 @keyframes drift{to{transform:translateY(-50%)}}
 .tile.open-able:hover .wall .col{animation-play-state:paused}
 .shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(12,12,13,.15) 30%,rgba(12,12,13,.92));pointer-events:none}
@@ -263,7 +263,7 @@ footer .shell{display:flex;justify-content:flex-end;gap:12px;padding-block:4px 2
   .tile[data-open] .coll h2{font-size:24px}
   .tile[data-open] .wall{gap:6px}
   .tile[data-open] .wall .col{gap:6px}
-  .tile[data-open] .wall img{border-radius:9px}
+  .tile[data-open] .wall img,.tile[data-open] .wall video{border-radius:9px}
   .open{height:30px;padding:0 11px;font-size:11px;border-radius:10px}
   .about h1{font-size:26px;margin-top:4px}
   .about p{font-size:12.5px;line-height:1.55}
@@ -440,7 +440,25 @@ function wall(el, srcs, cols) {
     return `<div class="col" style="--d:${46 + c * 9}s">${twice.map(s => `<img src="${s}" alt="" loading="lazy">`).join('')}</div>`;
   }).join('');
 }
-wall($('#wallV'), videos.map(p => p.poster), 3);
+/* the Videos tile plays its clips on its own: muted, looping, and only the ones you can see inside the tile */
+function videoWall(el, ps, cols) {
+  const per = Math.ceil(ps.length / cols);
+  el.innerHTML = Array.from({ length: cols }, (_, c) => {
+    const mine = ps.slice(c * per, c * per + per), twice = [...mine, ...mine];
+    return `<div class="col" style="--d:${46 + c * 9}s">${twice.map(p => `<video src="${p.video}" poster="${p.poster}" muted loop playsinline preload="none" disablepictureinpicture></video>`).join('')}</div>`;
+  }).join('');
+  const vids = [...el.querySelectorAll('video')], shown = new Set();
+  const sync = () => vids.forEach(v => {
+    if (shown.has(v) && !document.getElementById('cLayer').classList.contains('show') && !document.hidden) { v.muted = true; v.play().catch(() => {}); } else v.pause();
+  });
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? shown.add(e.target) : shown.delete(e.target)); sync(); }, { root: el.closest('.face'), threshold: .12 });
+  vids.forEach(v => io.observe(v));
+  new MutationObserver(sync).observe(document.getElementById('cLayer'), { attributes: true, attributeFilter: ['class'] });   // pause while the strip is open
+  document.addEventListener('visibilitychange', sync);
+}
+const saveData = navigator.connection && navigator.connection.saveData;
+if (reduce || saveData) wall($('#wallV'), videos.map(p => p.poster), 3);
+else videoWall($('#wallV'), videos, 3);
 wall($('#wallC'), cars.flatMap(p => p.slides.slice(0, 3)), 2);
 
 /* tiles rise in, then tilt toward the cursor */
