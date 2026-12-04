@@ -187,7 +187,7 @@ footer .shell{display:flex;justify-content:flex-end;gap:calc(12*var(--u));paddin
 .railwrap{position:relative;flex:1;min-height:0;overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .railwrap.drag{cursor:grabbing}
 .rail{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;gap:calc(22*var(--u));will-change:transform}
-.work{flex:none;width:var(--cw,calc(320*var(--u)));display:grid;gap:calc(12*var(--u));will-change:transform,opacity}
+.work{flex:none;width:var(--cw,calc(320*var(--u)));display:grid;grid-template-columns:minmax(0,1fr);gap:calc(12*var(--u));will-change:transform,opacity}
 .work .pic{transition:box-shadow .6s var(--ease)}
 .work.cur .pic{box-shadow:0 calc(30*var(--u)) calc(60*var(--u)) -30px #000,0 0 0 calc(1*var(--u)) rgba(215,20,26,.24),0 0 calc(26*var(--u)) calc(-8*var(--u)) rgba(215,20,26,.3)}
 .work .pic{position:relative;aspect-ratio:var(--ar,3/4);border-radius:calc(18*var(--u));overflow:hidden;background:var(--tile);box-shadow:0 calc(30*var(--u)) calc(60*var(--u)) -30px #000}
@@ -211,12 +211,12 @@ footer .shell{display:flex;justify-content:flex-end;gap:calc(12*var(--u));paddin
 #rPrev:hover{transform:translateX(calc(-3*var(--u)))}#rNext:hover{transform:translateX(calc(3*var(--u)))}
 .rb[disabled]{opacity:.25;pointer-events:none}
 .rb svg{width:calc(17*var(--u));height:calc(17*var(--u))}
-.rnum{display:flex;align-items:baseline;gap:calc(7*var(--u));margin:0 calc(6*var(--u))}
+.rnum{flex:none;white-space:nowrap;display:flex;align-items:baseline;gap:calc(7*var(--u));margin:0 calc(6*var(--u))}
 .rnum b{font:300 calc(26*var(--u))/1 "Manrope",sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--text);display:inline-block;min-width:1.25em}
 .rnum b.tick{animation:rnum .45s var(--ease)}
 @keyframes rnum{from{opacity:0;transform:translateY(calc(6*var(--u)))}}
 .rnum small{font:600 calc(10.5*var(--u))/1 "Manrope",sans-serif;letter-spacing:.14em;color:var(--faint)}
-.rbar{width:calc(260*var(--u));height:calc(24*var(--u));position:relative;cursor:pointer}
+.rbar{flex:none;width:calc(260*var(--u));height:calc(24*var(--u));position:relative;cursor:pointer}
 .rbar::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(232,227,217,.14)}
 .rbar i{position:absolute;left:0;top:calc(50% - .5px);height:calc(2*var(--u));translate:0 -25%;width:0;background:var(--accent);box-shadow:0 0 calc(10*var(--u)) rgba(215,20,26,.45);transition:width .55s var(--ease)}
 .rbar:hover::before{background:rgba(232,227,217,.24)}
@@ -273,6 +273,11 @@ footer .shell{display:flex;justify-content:flex-end;gap:calc(12*var(--u));paddin
   .crumb b{font-size:calc(15*var(--u));letter-spacing:.18em}
   .layer .top h2{font-size:calc(24*var(--u))}
   .work .cap b{font-size:calc(19*var(--u))}
+  .railnav{height:calc(64*var(--u) + env(safe-area-inset-bottom));padding:0 calc(28*var(--u)) env(safe-area-inset-bottom);gap:calc(12*var(--u))}
+  .rnum{margin:0 calc(4*var(--u))}
+  .rnum b{font-size:calc(22*var(--u))}
+  .rnum small{font-size:calc(10*var(--u))}
+  .rbar{flex:1 1 auto;width:auto;max-width:calc(170*var(--u))}
   .side{display:none}
   .fpanel h1{font-size:calc(28*var(--u))}
   :root{--r:calc(18*var(--u))}
