@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@300;400;500;600&display=swap">
 <style>
 :root{--u:1px;
   --bg:#0C0C0D; --tile:#151517; --tile-2:#1B1B1E; --text:#E8E3D9; --muted:#A9A296; --faint:#6F6A63;
@@ -189,7 +189,7 @@ footer .shell{display:flex;justify-content:flex-end;gap:calc(12*var(--u));paddin
 .rail{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;gap:calc(22*var(--u));will-change:transform}
 .work{flex:none;width:var(--cw,calc(320*var(--u)));display:grid;gap:calc(12*var(--u));will-change:transform,opacity}
 .work .pic{transition:box-shadow .6s var(--ease)}
-.work.cur .pic{box-shadow:0 calc(30*var(--u)) calc(60*var(--u)) -30px #000,0 0 0 calc(1*var(--u)) rgba(215,20,26,.28),0 0 calc(70*var(--u)) -14px rgba(215,20,26,.5)}
+.work.cur .pic{box-shadow:0 calc(30*var(--u)) calc(60*var(--u)) -30px #000,0 0 0 calc(1*var(--u)) rgba(215,20,26,.24),0 0 calc(26*var(--u)) calc(-8*var(--u)) rgba(215,20,26,.3)}
 .work .pic{position:relative;aspect-ratio:var(--ar,3/4);border-radius:calc(18*var(--u));overflow:hidden;background:var(--tile);box-shadow:0 calc(30*var(--u)) calc(60*var(--u)) -30px #000}
 .work .pic img,.work .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .work .pic video{opacity:0;transition:opacity .4s}
@@ -205,13 +205,21 @@ footer .shell{display:flex;justify-content:flex-end;gap:calc(12*var(--u));paddin
 .railwrap:hover .side,.dstage:hover .side{opacity:1}
 .side span{width:calc(44*var(--u));height:calc(44*var(--u));border-radius:50%;background:var(--pill);box-shadow:var(--pill-sh);display:grid;place-items:center}
 .side svg{width:calc(16*var(--u));height:calc(16*var(--u))}
-.railnav{flex:none;height:calc(64*var(--u));display:flex;justify-content:center;align-items:center;gap:calc(16*var(--u));transition:opacity .6s var(--ease)}
-.rb{width:calc(40*var(--u));height:calc(40*var(--u));border-radius:50%;background:var(--pill);box-shadow:var(--pill-sh);display:grid;place-items:center;transition:background .2s}
-.rb:hover{background:#2b2b2f}
-.rb svg{width:calc(15*var(--u));height:calc(15*var(--u))}
-.dots{display:flex;justify-content:center;align-items:center;gap:calc(6*var(--u))}
-.dots i{width:calc(6*var(--u));height:calc(6*var(--u));border-radius:calc(3*var(--u));background:var(--faint);transition:width .3s,background .3s}
-.dots i.on{width:calc(18*var(--u));background:var(--text)}
+.railnav{flex:none;height:calc(64*var(--u));display:flex;justify-content:center;align-items:center;gap:calc(18*var(--u));transition:opacity .6s var(--ease)}
+.rb{width:calc(32*var(--u));height:calc(32*var(--u));display:grid;place-items:center;color:var(--muted);transition:color .25s,opacity .3s,transform .35s var(--spring)}
+.rb:hover{color:var(--text)}
+#rPrev:hover{transform:translateX(calc(-3*var(--u)))}#rNext:hover{transform:translateX(calc(3*var(--u)))}
+.rb[disabled]{opacity:.25;pointer-events:none}
+.rb svg{width:calc(17*var(--u));height:calc(17*var(--u))}
+.rnum{display:flex;align-items:baseline;gap:calc(7*var(--u));margin:0 calc(6*var(--u))}
+.rnum b{font:300 calc(26*var(--u))/1 "Manrope",sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--text);display:inline-block;min-width:1.25em}
+.rnum b.tick{animation:rnum .45s var(--ease)}
+@keyframes rnum{from{opacity:0;transform:translateY(calc(6*var(--u)))}}
+.rnum small{font:600 calc(10.5*var(--u))/1 "Manrope",sans-serif;letter-spacing:.14em;color:var(--faint)}
+.rbar{width:calc(260*var(--u));height:calc(24*var(--u));position:relative;cursor:pointer}
+.rbar::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(232,227,217,.14)}
+.rbar i{position:absolute;left:0;top:calc(50% - .5px);height:calc(2*var(--u));translate:0 -25%;width:0;background:var(--accent);box-shadow:0 0 calc(10*var(--u)) rgba(215,20,26,.45);transition:width .55s var(--ease)}
+.rbar:hover::before{background:rgba(232,227,217,.24)}
 
 /* the piece opens in place: the strip blurs back, the card grows, the details slide in beside it */
 .railwrap,.dots,.layer .top .hint{transition:filter .7s var(--ease),opacity .6s var(--ease),transform .7s var(--ease)}
@@ -220,7 +228,7 @@ footer .shell{display:flex;justify-content:flex-end;gap:calc(12*var(--u));paddin
 .focus{position:absolute;inset:calc(64*var(--u)) 0 0 0;z-index:20;display:flex;align-items:center;justify-content:center;gap:calc(24*var(--u));padding:0 var(--pad) calc(28*var(--u));pointer-events:none}
 .focus.on{pointer-events:auto}
 .fcard{position:relative;height:min(calc(80svh - calc(46*var(--u))),calc(100svh - calc(166*var(--u))));aspect-ratio:var(--ar,3/4);max-width:calc(100vw - calc(580*var(--u)));border-radius:calc(18*var(--u));overflow:hidden;background:#000;
-  box-shadow:0 calc(50*var(--u)) calc(100*var(--u)) -40px #000,0 0 0 calc(1*var(--u)) rgba(215,20,26,.3),0 0 calc(90*var(--u)) -20px rgba(215,20,26,.45);visibility:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;transform-origin:0 0}
+  box-shadow:0 calc(50*var(--u)) calc(100*var(--u)) -40px #000,0 0 0 calc(1*var(--u)) rgba(215,20,26,.26),0 0 calc(34*var(--u)) calc(-10*var(--u)) rgba(215,20,26,.28);visibility:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;transform-origin:0 0}
 .fcard.drag{cursor:grabbing}
 .focus.on .fcard,.focus.moving .fcard{visibility:visible}
 .slider{position:absolute;inset:0;will-change:transform}
@@ -390,9 +398,9 @@ footer .shell{display:flex;justify-content:flex-end;gap:calc(12*var(--u));paddin
     <div class="rail" id="rail"></div>
   </div>
   <div class="railnav">
-    <button class="rb" id="rPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="dots" id="dots"></div>
-    <button class="rb" id="rNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="rb" id="rPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="rnum" aria-live="polite"><b id="rCur">01</b><small>/ <span id="rTot">00</span></small></span><span class="rbar" id="rBar" role="presentation"><i id="rFill"></i></span>
+    <button class="rb" id="rNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <!-- the piece, opened in place -->
   <div class="focus" id="focus" aria-hidden="true">
@@ -516,7 +524,7 @@ function buildRail() {
   rail.innerHTML = list.map((p, i) => `<div class="work" data-i="${i}" style="--cw:${p.size === 'wide' ? Math.round(w * 1.6) : w}px;--ar:${p.size === 'wide' ? '968 / 720' : '3 / 4'}">
     <div class="pic"><img src="${p.slides ? p.slides[0] : p.poster}" alt="" draggable="false">${p.slides ? `<span class="n">${p.slides.length} images</span>` : ''}${p.isNew ? '<span class="new">New</span>' : ''}</div>
     <div class="cap"><b>${esc(p.title)}</b><span>${esc(p.date.replace(/, \d{4}$/, ''))}</span></div></div>`).join('');
-  $('#dots').innerHTML = list.map(() => '<i></i>').join('');
+  $('#rTot').textContent = String(list.length).padStart(2, '0'); $('#rCur').dataset.v = '';
 }
 let C = [], seeking = false, settleT = 0;
 const centers = () => (C = [...rail.children].map(el => el.offsetLeft + el.offsetWidth / 2 - wrap.clientWidth / 2));
@@ -528,7 +536,10 @@ function goTo(i, instant) {
 }
 function mark() {
   [...rail.children].forEach((el, k) => el.classList.toggle('cur', k === idx));
-  [...$('#dots').children].forEach((d, k) => d.classList.toggle('on', k === idx));
+  const cur = $('#rCur'), v = String(idx + 1).padStart(2, '0');
+  if (cur.dataset.v !== v) { cur.dataset.v = v; cur.textContent = v; cur.classList.remove('tick'); void cur.offsetWidth; cur.classList.add('tick'); }
+  $('#rFill').style.width = ((idx + 1) / list.length * 100) + '%';
+  $('#rPrev').disabled = idx === 0; $('#rNext').disabled = idx === list.length - 1;
   clearTimeout(settleT); settleT = setTimeout(previewCurrent, 260);   // start the preview once the strip slows down
 }
 function previewCurrent() {
@@ -600,6 +611,7 @@ wrap.addEventListener('wheel', e => {
   e.preventDefault(); seeking = false; vel += d * .12; kick();
 }, { passive: false });
 $('#rPrev').onclick = () => goTo(idx - 1); $('#rNext').onclick = () => goTo(idx + 1);
+$('#rBar').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); goTo(Math.min(list.length - 1, Math.floor((e.clientX - r.left) / r.width * list.length))); };
 
 /* ---------- opening: the strip is dealt out of the tile like a hand of cards, and gathered back on close ---------- */
 const EASE = 'cubic-bezier(.16,1,.3,1)';
